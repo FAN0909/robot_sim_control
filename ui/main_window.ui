@@ -14,20 +14,44 @@
    <string>MainWindow</string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <widget class="QWidget" name="widget_sim" native="true">
-    <property name="geometry">
-     <rect>
-      <x>90</x>
-      <y>20</y>
-      <width>611</width>
-      <height>341</height>
-     </rect>
-    </property>
-   </widget>
+   <layout class="QHBoxLayout" name="mainLayout">
+    <item>
+     <widget class="QListWidget" name="navigationList">
+      <property name="minimumWidth"><number>120</number></property>
+      <property name="maximumWidth"><number>120</number></property>
+      <property name="currentRow"><number>0</number></property>
+      <item><property name="text"><string>仿真</string></property></item>
+      <item><property name="text"><string>其他</string></property></item>
+     </widget>
+    </item>
+    <item>
+     <widget class="QStackedWidget" name="pages">
+      <property name="currentIndex"><number>0</number></property>
+      <widget class="QWidget" name="widget_sim"/>
+      <widget class="QWidget" name="otherPage">
+       <layout class="QVBoxLayout" name="otherLayout">
+        <item>
+         <widget class="QLabel" name="otherLabel">
+          <property name="text"><string>暂无其他功能</string></property>
+          <property name="alignment"><set>Qt::AlignCenter</set></property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
   </widget>
   <widget class="QMenuBar" name="menubar"/>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
  <resources/>
- <connections/>
+ <connections>
+  <connection>
+   <sender>navigationList</sender>
+   <signal>currentRowChanged(int)</signal>
+   <receiver>pages</receiver>
+   <slot>setCurrentIndex(int)</slot>
+  </connection>
+ </connections>
 </ui>

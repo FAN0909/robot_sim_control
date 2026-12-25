@@ -15,8 +15,9 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QFont, QFontDatabase, QGradient, QIcon,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
-from PySide6.QtWidgets import (QApplication, QMainWindow, QMenuBar, QSizePolicy,
-    QStatusBar, QWidget)
+from PySide6.QtWidgets import (QApplication, QHBoxLayout, QLabel, QListWidget,
+    QListWidgetItem, QMainWindow, QMenuBar, QSizePolicy,
+    QStackedWidget, QStatusBar, QVBoxLayout, QWidget)
 
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
@@ -25,9 +26,36 @@ class Ui_MainWindow(object):
         MainWindow.resize(800, 600)
         self.centralwidget = QWidget(MainWindow)
         self.centralwidget.setObjectName(u"centralwidget")
-        self.widget_sim = QWidget(self.centralwidget)
+        self.mainLayout = QHBoxLayout(self.centralwidget)
+        self.mainLayout.setObjectName(u"mainLayout")
+        self.navigationList = QListWidget(self.centralwidget)
+        QListWidgetItem(self.navigationList)
+        QListWidgetItem(self.navigationList)
+        self.navigationList.setObjectName(u"navigationList")
+        self.navigationList.setMinimumWidth(120)
+        self.navigationList.setMaximumWidth(120)
+
+        self.mainLayout.addWidget(self.navigationList)
+
+        self.pages = QStackedWidget(self.centralwidget)
+        self.pages.setObjectName(u"pages")
+        self.widget_sim = QWidget()
         self.widget_sim.setObjectName(u"widget_sim")
-        self.widget_sim.setGeometry(QRect(90, 20, 611, 341))
+        self.pages.addWidget(self.widget_sim)
+        self.otherPage = QWidget()
+        self.otherPage.setObjectName(u"otherPage")
+        self.otherLayout = QVBoxLayout(self.otherPage)
+        self.otherLayout.setObjectName(u"otherLayout")
+        self.otherLabel = QLabel(self.otherPage)
+        self.otherLabel.setObjectName(u"otherLabel")
+        self.otherLabel.setAlignment(Qt.AlignCenter)
+
+        self.otherLayout.addWidget(self.otherLabel)
+
+        self.pages.addWidget(self.otherPage)
+
+        self.mainLayout.addWidget(self.pages)
+
         MainWindow.setCentralWidget(self.centralwidget)
         self.menubar = QMenuBar(MainWindow)
         self.menubar.setObjectName(u"menubar")
@@ -37,11 +65,26 @@ class Ui_MainWindow(object):
         MainWindow.setStatusBar(self.statusbar)
 
         self.retranslateUi(MainWindow)
+        self.navigationList.currentRowChanged.connect(self.pages.setCurrentIndex)
+
+        self.navigationList.setCurrentRow(0)
+        self.pages.setCurrentIndex(0)
+
 
         QMetaObject.connectSlotsByName(MainWindow)
     # setupUi
 
     def retranslateUi(self, MainWindow):
         MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"MainWindow", None))
+
+        __sortingEnabled = self.navigationList.isSortingEnabled()
+        self.navigationList.setSortingEnabled(False)
+        ___qlistwidgetitem = self.navigationList.item(0)
+        ___qlistwidgetitem.setText(QCoreApplication.translate("MainWindow", u"\u4eff\u771f", None))
+        ___qlistwidgetitem1 = self.navigationList.item(1)
+        ___qlistwidgetitem1.setText(QCoreApplication.translate("MainWindow", u"\u5176\u4ed6", None))
+        self.navigationList.setSortingEnabled(__sortingEnabled)
+
+        self.otherLabel.setText(QCoreApplication.translate("MainWindow", u"\u6682\u65e0\u5176\u4ed6\u529f\u80fd", None))
     # retranslateUi
 

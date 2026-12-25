@@ -1,15 +1,8 @@
 import sys
 
-from PySide6.QtWidgets import QApplication, QMainWindow
-from ui.ui_main_window import Ui_MainWindow
+from PySide6.QtWidgets import QApplication
 
-
-class MainWindow(QMainWindow):
-    def __init__(self):
-        super().__init__()
-        self.ui = Ui_MainWindow()
-        self.ui.setupUi(self)
-
+from main_window import MainWindow
 
 
 if __name__ == "__main__":
