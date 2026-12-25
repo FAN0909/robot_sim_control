@@ -18,19 +18,20 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
 from PySide6.QtWidgets import (QApplication, QFrame, QGridLayout, QHBoxLayout,
     QLabel, QListWidget, QListWidgetItem, QMainWindow,
     QMenuBar, QPushButton, QSizePolicy, QSlider,
-    QStackedWidget, QStatusBar, QTabWidget, QVBoxLayout,
-    QWidget)
+    QSpacerItem, QStackedWidget, QStatusBar, QTabWidget,
+    QVBoxLayout, QWidget)
 
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
         if not MainWindow.objectName():
             MainWindow.setObjectName(u"MainWindow")
-        MainWindow.resize(1100, 680)
+        MainWindow.resize(1157, 726)
         self.centralwidget = QWidget(MainWindow)
         self.centralwidget.setObjectName(u"centralwidget")
         self.gridLayout = QGridLayout(self.centralwidget)
         self.gridLayout.setObjectName(u"gridLayout")
         self.horizontalLayout = QHBoxLayout()
+        self.horizontalLayout.setSpacing(0)
         self.horizontalLayout.setObjectName(u"horizontalLayout")
         self.listWidget = QListWidget(self.centralwidget)
         QListWidgetItem(self.listWidget)
@@ -54,11 +55,13 @@ class Ui_MainWindow(object):
 
         self.jogPanel = QFrame(self.page_sim)
         self.jogPanel.setObjectName(u"jogPanel")
-        self.jogPanel.setMinimumWidth(324)
         self.jogLayout = QVBoxLayout(self.jogPanel)
+        self.jogLayout.setSpacing(0)
         self.jogLayout.setObjectName(u"jogLayout")
+        self.jogLayout.setContentsMargins(0, 0, 0, 0)
         self.jogTabs = QTabWidget(self.jogPanel)
         self.jogTabs.setObjectName(u"jogTabs")
+        self.jogTabs.setMinimumSize(QSize(350, 0))
         self.jointTab = QWidget()
         self.jointTab.setObjectName(u"jointTab")
         self.jointControls = QVBoxLayout(self.jointTab)
@@ -78,7 +81,7 @@ class Ui_MainWindow(object):
 
         self.directionHeader = QLabel(self.jointTab)
         self.directionHeader.setObjectName(u"directionHeader")
-        self.directionHeader.setAlignment(Qt.AlignCenter)
+        self.directionHeader.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.jointGrid.addWidget(self.directionHeader, 0, 2, 1, 2)
 
@@ -251,6 +254,10 @@ class Ui_MainWindow(object):
 
         self.jointControls.addLayout(self.jointGrid)
 
+        self.verticalSpacer_2 = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
+
+        self.jointControls.addItem(self.verticalSpacer_2)
+
         self.jogTabs.addTab(self.jointTab, "")
         self.cartesianTab = QWidget()
         self.cartesianTab.setObjectName(u"cartesianTab")
@@ -271,7 +278,7 @@ class Ui_MainWindow(object):
 
         self.cartesianDirectionHeader = QLabel(self.cartesianTab)
         self.cartesianDirectionHeader.setObjectName(u"cartesianDirectionHeader")
-        self.cartesianDirectionHeader.setAlignment(Qt.AlignCenter)
+        self.cartesianDirectionHeader.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.cartesianGrid.addWidget(self.cartesianDirectionHeader, 0, 2, 1, 2)
 
@@ -444,44 +451,60 @@ class Ui_MainWindow(object):
 
         self.cartesianControls.addLayout(self.cartesianGrid)
 
+        self.verticalSpacer = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
+
+        self.cartesianControls.addItem(self.verticalSpacer)
+
         self.jogTabs.addTab(self.cartesianTab, "")
+        self.tab = QWidget()
+        self.tab.setObjectName(u"tab")
+        self.jogTabs.addTab(self.tab, "")
 
         self.jogLayout.addWidget(self.jogTabs)
 
+        self.jogFooter = QWidget(self.jogPanel)
+        self.jogFooter.setObjectName(u"jogFooter")
+        self.jogFooterLayout = QVBoxLayout(self.jogFooter)
+        self.jogFooterLayout.setObjectName(u"jogFooterLayout")
+        self.jogFooterLayout.setContentsMargins(0, 0, 0, 0)
         self.speedRow = QHBoxLayout()
         self.speedRow.setObjectName(u"speedRow")
-        self.speedTitle = QLabel(self.jogPanel)
+        self.speedTitle = QLabel(self.jogFooter)
         self.speedTitle.setObjectName(u"speedTitle")
 
         self.speedRow.addWidget(self.speedTitle)
 
-        self.speedValue = QLabel(self.jogPanel)
+        self.speedValue = QLabel(self.jogFooter)
         self.speedValue.setObjectName(u"speedValue")
-        self.speedValue.setAlignment(Qt.AlignRight|Qt.AlignVCenter)
+        self.speedValue.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignVCenter)
 
         self.speedRow.addWidget(self.speedValue)
 
 
-        self.jogLayout.addLayout(self.speedRow)
+        self.jogFooterLayout.addLayout(self.speedRow)
 
-        self.speedSlider = QSlider(self.jogPanel)
+        self.speedSlider = QSlider(self.jogFooter)
         self.speedSlider.setObjectName(u"speedSlider")
         self.speedSlider.setMaximum(100)
         self.speedSlider.setValue(25)
-        self.speedSlider.setOrientation(Qt.Horizontal)
+        self.speedSlider.setOrientation(Qt.Orientation.Horizontal)
 
-        self.jogLayout.addWidget(self.speedSlider)
+        self.jogFooterLayout.addWidget(self.speedSlider)
 
-        self.modelNotice = QLabel(self.jogPanel)
+        self.modelNotice = QLabel(self.jogFooter)
         self.modelNotice.setObjectName(u"modelNotice")
 
-        self.jogLayout.addWidget(self.modelNotice)
+        self.jogFooterLayout.addWidget(self.modelNotice)
 
-        self.stopButton = QPushButton(self.jogPanel)
+        self.stopButton = QPushButton(self.jogFooter)
         self.stopButton.setObjectName(u"stopButton")
 
-        self.jogLayout.addWidget(self.stopButton)
+        self.jogFooterLayout.addWidget(self.stopButton)
 
+
+        self.jogLayout.addWidget(self.jogFooter)
+
+        self.jogLayout.setStretch(0, 1)
 
         self.simulationLayout.addWidget(self.jogPanel)
 
@@ -497,7 +520,7 @@ class Ui_MainWindow(object):
         self.horizontalLayout.addWidget(self.stackedWidget)
 
         self.horizontalLayout.setStretch(0, 1)
-        self.horizontalLayout.setStretch(1, 6)
+        self.horizontalLayout.setStretch(1, 7)
 
         self.gridLayout.addLayout(self.horizontalLayout, 0, 0, 1, 1)
 
@@ -530,96 +553,64 @@ class Ui_MainWindow(object):
         ___qlistwidgetitem1.setText(QCoreApplication.translate("MainWindow", u"\u5176\u4ed6", None))
         self.listWidget.setSortingEnabled(__sortingEnabled)
 
-        self.jogPanel.setStyleSheet(QCoreApplication.translate("MainWindow", u"QFrame#jogPanel, QTabWidget::pane, QWidget#jointTab, QWidget#cartesianTab { background: white; border: none; }\n"
-"QFrame#jogPanel QLabel { color: #203448; font-size: 15px; }\n"
-"QTabBar::tab { background: white; color: #687d90; padding: 10px 15px; border-bottom: 1px solid #d7e1e9; font-size: 16px; }\n"
-"QTabBar::tab:selected { color: #1769d5; border-bottom: 3px solid #1769d5; font-weight: bold; }\n"
-"QFrame#jogPanel QPushButton { background: #eaf1f6; border: none; color: #203448; font-size: 19px; font-weight: bold; min-height: 30px; min-width: 38px; }\n"
-"QFrame#jogPanel QLabel[role=\"header\"] { color: #6e8193; font-size: 13px; }\n"
-"QFrame#jogPanel QLabel[role=\"bold\"] { font-weight: bold; }\n"
-"QFrame#jogPanel QLabel#speedValue, QFrame#jogPanel QLabel#modelNotice { color: #1769d5; }\n"
-"QFrame#jogPanel QFrame[frameShape=\"4\"] { color: #e2eaf0; }\n"
-"QSlider::groove:horizontal { height: 4px; background: #d6e1e9; }\n"
-"QSlider::sub-page:horizontal, QSlider::handle:horizontal { background: #1769d5; }\n"
-"QS"
-                        "lider::handle:horizontal { width: 14px; margin: -5px 0; border-radius: 7px; }\n"
-"QFrame#jogPanel QPushButton#stopButton { background: #f9e9e9; color: #aa3838; font-size: 16px; min-height: 39px; }", None))
         self.jointHeader.setText(QCoreApplication.translate("MainWindow", u"\u5173\u8282", None))
-        self.jointHeader.setProperty(u"role", QCoreApplication.translate("MainWindow", u"header", None))
         self.positionHeader.setText(QCoreApplication.translate("MainWindow", u"\u5f53\u524d\u4f4d\u7f6e", None))
-        self.positionHeader.setProperty(u"role", QCoreApplication.translate("MainWindow", u"header", None))
         self.directionHeader.setText(QCoreApplication.translate("MainWindow", u"\u70b9\u52a8\u65b9\u5411", None))
-        self.directionHeader.setProperty(u"role", QCoreApplication.translate("MainWindow", u"header", None))
-        self.joint1Name.setText(QCoreApplication.translate("MainWindow", u"J1", None))
-        self.joint1Name.setProperty(u"role", QCoreApplication.translate("MainWindow", u"bold", None))
-        self.joint1Position.setText(QCoreApplication.translate("MainWindow", u"+0.0\u00b0", None))
+        self.joint1Name.setText(QCoreApplication.translate("MainWindow", u"J1(\u00b0)", None))
+        self.joint1Position.setText(QCoreApplication.translate("MainWindow", u"0.0", None))
         self.joint1Minus.setText(QCoreApplication.translate("MainWindow", u"\u2212", None))
         self.joint1Plus.setText(QCoreApplication.translate("MainWindow", u"+", None))
-        self.joint2Name.setText(QCoreApplication.translate("MainWindow", u"J2", None))
-        self.joint2Name.setProperty(u"role", QCoreApplication.translate("MainWindow", u"bold", None))
-        self.joint2Position.setText(QCoreApplication.translate("MainWindow", u"\u221235.0\u00b0", None))
+        self.joint2Name.setText(QCoreApplication.translate("MainWindow", u"J2(\u00b0)", None))
+        self.joint2Position.setText(QCoreApplication.translate("MainWindow", u"0.0", None))
         self.joint2Minus.setText(QCoreApplication.translate("MainWindow", u"\u2212", None))
         self.joint2Plus.setText(QCoreApplication.translate("MainWindow", u"+", None))
-        self.joint3Name.setText(QCoreApplication.translate("MainWindow", u"J3", None))
-        self.joint3Name.setProperty(u"role", QCoreApplication.translate("MainWindow", u"bold", None))
-        self.joint3Position.setText(QCoreApplication.translate("MainWindow", u"+62.0\u00b0", None))
+        self.joint3Name.setText(QCoreApplication.translate("MainWindow", u"J3(\u00b0)", None))
+        self.joint3Position.setText(QCoreApplication.translate("MainWindow", u"0.0", None))
         self.joint3Minus.setText(QCoreApplication.translate("MainWindow", u"\u2212", None))
         self.joint3Plus.setText(QCoreApplication.translate("MainWindow", u"+", None))
-        self.joint4Name.setText(QCoreApplication.translate("MainWindow", u"J4", None))
-        self.joint4Name.setProperty(u"role", QCoreApplication.translate("MainWindow", u"bold", None))
-        self.joint4Position.setText(QCoreApplication.translate("MainWindow", u"+0.0\u00b0", None))
+        self.joint4Name.setText(QCoreApplication.translate("MainWindow", u"J4(\u00b0)", None))
+        self.joint4Position.setText(QCoreApplication.translate("MainWindow", u"0.0", None))
         self.joint4Minus.setText(QCoreApplication.translate("MainWindow", u"\u2212", None))
         self.joint4Plus.setText(QCoreApplication.translate("MainWindow", u"+", None))
-        self.joint5Name.setText(QCoreApplication.translate("MainWindow", u"J5", None))
-        self.joint5Name.setProperty(u"role", QCoreApplication.translate("MainWindow", u"bold", None))
-        self.joint5Position.setText(QCoreApplication.translate("MainWindow", u"+28.0\u00b0", None))
+        self.joint5Name.setText(QCoreApplication.translate("MainWindow", u"J5(\u00b0)", None))
+        self.joint5Position.setText(QCoreApplication.translate("MainWindow", u"0.0", None))
         self.joint5Minus.setText(QCoreApplication.translate("MainWindow", u"\u2212", None))
         self.joint5Plus.setText(QCoreApplication.translate("MainWindow", u"+", None))
-        self.joint6Name.setText(QCoreApplication.translate("MainWindow", u"J6", None))
-        self.joint6Name.setProperty(u"role", QCoreApplication.translate("MainWindow", u"bold", None))
-        self.joint6Position.setText(QCoreApplication.translate("MainWindow", u"+0.0\u00b0", None))
+        self.joint6Name.setText(QCoreApplication.translate("MainWindow", u"J6(\u00b0)", None))
+        self.joint6Position.setText(QCoreApplication.translate("MainWindow", u"0.0", None))
         self.joint6Minus.setText(QCoreApplication.translate("MainWindow", u"\u2212", None))
         self.joint6Plus.setText(QCoreApplication.translate("MainWindow", u"+", None))
         self.jogTabs.setTabText(self.jogTabs.indexOf(self.jointTab), QCoreApplication.translate("MainWindow", u"\u5173\u8282\u70b9\u52a8", None))
-        self.cartesianHeader.setText(QCoreApplication.translate("MainWindow", u"\u5750\u6807\u8f74", None))
-        self.cartesianHeader.setProperty(u"role", QCoreApplication.translate("MainWindow", u"header", None))
+        self.cartesianHeader.setText(QCoreApplication.translate("MainWindow", u"\u8f74", None))
         self.cartesianPositionHeader.setText(QCoreApplication.translate("MainWindow", u"\u5f53\u524d\u4f4d\u7f6e", None))
-        self.cartesianPositionHeader.setProperty(u"role", QCoreApplication.translate("MainWindow", u"header", None))
         self.cartesianDirectionHeader.setText(QCoreApplication.translate("MainWindow", u"\u70b9\u52a8\u65b9\u5411", None))
-        self.cartesianDirectionHeader.setProperty(u"role", QCoreApplication.translate("MainWindow", u"header", None))
-        self.cartesianXName.setText(QCoreApplication.translate("MainWindow", u"X", None))
-        self.cartesianXName.setProperty(u"role", QCoreApplication.translate("MainWindow", u"bold", None))
-        self.cartesianXPosition.setText(QCoreApplication.translate("MainWindow", u"+0.0\u00b0", None))
+        self.cartesianXName.setText(QCoreApplication.translate("MainWindow", u"X(mm)", None))
+        self.cartesianXPosition.setText(QCoreApplication.translate("MainWindow", u"0.0", None))
         self.cartesianXMinus.setText(QCoreApplication.translate("MainWindow", u"\u2212", None))
         self.cartesianXPlus.setText(QCoreApplication.translate("MainWindow", u"+", None))
-        self.cartesianYName.setText(QCoreApplication.translate("MainWindow", u"Y", None))
-        self.cartesianYName.setProperty(u"role", QCoreApplication.translate("MainWindow", u"bold", None))
-        self.cartesianYPosition.setText(QCoreApplication.translate("MainWindow", u"+0.0\u00b0", None))
+        self.cartesianYName.setText(QCoreApplication.translate("MainWindow", u"Y(mm)", None))
+        self.cartesianYPosition.setText(QCoreApplication.translate("MainWindow", u"0.0", None))
         self.cartesianYMinus.setText(QCoreApplication.translate("MainWindow", u"\u2212", None))
         self.cartesianYPlus.setText(QCoreApplication.translate("MainWindow", u"+", None))
-        self.cartesianZName.setText(QCoreApplication.translate("MainWindow", u"Z", None))
-        self.cartesianZName.setProperty(u"role", QCoreApplication.translate("MainWindow", u"bold", None))
-        self.cartesianZPosition.setText(QCoreApplication.translate("MainWindow", u"+0.0\u00b0", None))
+        self.cartesianZName.setText(QCoreApplication.translate("MainWindow", u"Z(mm)", None))
+        self.cartesianZPosition.setText(QCoreApplication.translate("MainWindow", u"0.0", None))
         self.cartesianZMinus.setText(QCoreApplication.translate("MainWindow", u"\u2212", None))
         self.cartesianZPlus.setText(QCoreApplication.translate("MainWindow", u"+", None))
-        self.cartesianRXName.setText(QCoreApplication.translate("MainWindow", u"RX", None))
-        self.cartesianRXName.setProperty(u"role", QCoreApplication.translate("MainWindow", u"bold", None))
-        self.cartesianRXPosition.setText(QCoreApplication.translate("MainWindow", u"+0.0\u00b0", None))
+        self.cartesianRXName.setText(QCoreApplication.translate("MainWindow", u"RX(\u00b0)", None))
+        self.cartesianRXPosition.setText(QCoreApplication.translate("MainWindow", u"0.0", None))
         self.cartesianRXMinus.setText(QCoreApplication.translate("MainWindow", u"\u2212", None))
         self.cartesianRXPlus.setText(QCoreApplication.translate("MainWindow", u"+", None))
-        self.cartesianRYName.setText(QCoreApplication.translate("MainWindow", u"RY", None))
-        self.cartesianRYName.setProperty(u"role", QCoreApplication.translate("MainWindow", u"bold", None))
-        self.cartesianRYPosition.setText(QCoreApplication.translate("MainWindow", u"+0.0\u00b0", None))
+        self.cartesianRYName.setText(QCoreApplication.translate("MainWindow", u"RY(\u00b0)", None))
+        self.cartesianRYPosition.setText(QCoreApplication.translate("MainWindow", u"0.0", None))
         self.cartesianRYMinus.setText(QCoreApplication.translate("MainWindow", u"\u2212", None))
         self.cartesianRYPlus.setText(QCoreApplication.translate("MainWindow", u"+", None))
-        self.cartesianRZName.setText(QCoreApplication.translate("MainWindow", u"RZ", None))
-        self.cartesianRZName.setProperty(u"role", QCoreApplication.translate("MainWindow", u"bold", None))
-        self.cartesianRZPosition.setText(QCoreApplication.translate("MainWindow", u"+0.0\u00b0", None))
+        self.cartesianRZName.setText(QCoreApplication.translate("MainWindow", u"RZ(\u00b0)", None))
+        self.cartesianRZPosition.setText(QCoreApplication.translate("MainWindow", u"0.0", None))
         self.cartesianRZMinus.setText(QCoreApplication.translate("MainWindow", u"\u2212", None))
         self.cartesianRZPlus.setText(QCoreApplication.translate("MainWindow", u"+", None))
         self.jogTabs.setTabText(self.jogTabs.indexOf(self.cartesianTab), QCoreApplication.translate("MainWindow", u"\u7b1b\u5361\u5c14\u70b9\u52a8", None))
+        self.jogTabs.setTabText(self.jogTabs.indexOf(self.tab), QCoreApplication.translate("MainWindow", u"\u6a21\u578b", None))
         self.speedTitle.setText(QCoreApplication.translate("MainWindow", u"\u901f\u5ea6\u500d\u7387", None))
-        self.speedTitle.setProperty(u"role", QCoreApplication.translate("MainWindow", u"bold", None))
         self.speedValue.setText(QCoreApplication.translate("MainWindow", u"25%", None))
         self.modelNotice.setText(QCoreApplication.translate("MainWindow", u"\u5f53\u524d\u70b9\u52a8\u4ec5\u63a7\u5236\u4eff\u771f\u6a21\u578b R01", None))
         self.stopButton.setText(QCoreApplication.translate("MainWindow", u"\u25aa   \u505c\u6b62\u8fd0\u52a8", None))

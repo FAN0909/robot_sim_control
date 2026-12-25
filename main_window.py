@@ -15,19 +15,31 @@ class MainWindow(QMainWindow):
 
         #初始化UI
         self.init_ui()
+        self.default_load_robot()
 
-        self.viewport = RobotViewport(self.ui.widget_sim)  # 复用 Designer 的容器。
-        path = Path(__file__).resolve().parent / "res/model/franka_panda/panda.urdf"
-        parts = load_panda_parts(path)
-        self.viewport.show_parts(parts)
 
+#region =====================================UI==========================================
     def init_ui(self):
+        self.load_style_sheet()
+        self.viewport = RobotViewport(self.ui.widget_sim)  # 复用 Designer 的容器。
+
         self.ui.listWidget.currentTextChanged.connect(self.switch_page)
         self.ui.listWidget.setCurrentRow(0)  # 默认选中仿真.
 
+    def load_style_sheet(self):
+        """加载 Qt 样式表。"""
+        path = Path(__file__).resolve().parent / "res/style/theme.qss"
+        with open(path, "r", encoding="utf-8") as f:
+            self.setStyleSheet(f.read())
+
+    def default_load_robot(self):
+        path = Path(__file__).resolve().parent / "res/model/franka_panda/panda.urdf"
+        parts = load_panda_parts(path)
+        self.viewport.show_parts(parts)
 
     def switch_page(self, text):
         if text == "仿真":
             self.ui.stackedWidget.setCurrentWidget(self.ui.page_sim)
         elif text == "其他":
             self.ui.stackedWidget.setCurrentWidget(self.ui.page_other)
+#endregion =====================================UI==========================================
