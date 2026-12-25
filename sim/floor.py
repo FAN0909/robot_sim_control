@@ -21,24 +21,31 @@ class GridFloor:
         prop = self.actor.GetProperty()
         prop.LightingOff()
         prop.SetColor(0.62, 0.73, 0.84)
-        prop.SetOpacity(0.48)
+        prop.SetOpacity(0.50)
 
         shader = self.actor.GetShaderProperty()
         shader.AddVertexShaderReplacement('//VTK::PositionVC::Dec', True,
             '//VTK::PositionVC::Dec\nout vec2 floorXY;', False)
         shader.AddVertexShaderReplacement('//VTK::PositionVC::Impl', True,
             '//VTK::PositionVC::Impl\nfloorXY = vertexMC.xy;', False)
-        shader.AddFragmentShaderReplacement('//VTK::PositionVC::Dec', True,
-            '//VTK::PositionVC::Dec\nin vec2 floorXY;', False)
-        # 用像素导数抗锯齿，让接近地平线的密集网格自然淡出。
+        # 分别计算主线和细线的像素覆盖率，远处细线先淡出。
+        shader.AddFragmentShaderReplacement('//VTK::PositionVC::Dec', True, """
+            //VTK::PositionVC::Dec
+            in vec2 floorXY;
+            float gridCoverage(vec2 cell) {
+                vec2 width = max(fwidth(cell), vec2(0.00001));
+                vec2 dist = abs(fract(cell + 0.5) - 0.5) / width;
+                vec2 lines = (1.0 - smoothstep(vec2(0.0), vec2(1.0), dist))
+                           * (1.0 - smoothstep(vec2(0.2), vec2(0.6), width));
+                return max(lines.x, lines.y);
+            }
+        """, False)
         shader.AddFragmentShaderReplacement('//VTK::Light::Impl', True, '''
             //VTK::Light::Impl
-            vec2 cell = floorXY * floorCells;
-            vec2 width = max(fwidth(cell), vec2(0.00001));
-            vec2 dist = abs(fract(cell + 0.5) - 0.5) / width;
-            vec2 lines = (1.0 - smoothstep(vec2(0.0), vec2(1.0), dist))
-                       * (1.0 - smoothstep(vec2(0.2), vec2(0.6), width));
-            gl_FragData[0].a *= max(lines.x, lines.y);
+            vec2 majorCell = floorXY * floorCells;
+            float major = gridCoverage(majorCell);
+            float minor = gridCoverage(majorCell * 10.0);
+            gl_FragData[0].a *= max(major, 0.40 * minor);
             if (gl_FragData[0].a < 0.005) discard;
         ''', False)
         self.uniforms = shader.GetFragmentCustomUniforms()
@@ -67,8 +74,8 @@ class GridFloor:
             slope = tan(radians(camera.GetViewAngle()) / 2)
             half_height = camera.GetDistance() * slope
             far_height = far * slope
-        # 按数量级调整刻度；中心吸附到整格，平移不会拖动网格。
-        step = 10 ** floor(log10(max(half_height / 4, 1e-12)))
+        # 主格随视野按数量级调整，中心吸附到主格，平移时两级网格均不漂移。
+        step = 10 ** floor(log10(max(half_height * 2, 1e-12)))
         radius = far + far_height * (1 + aspect) + step
         self.actor.SetPosition(round(x / step) * step, round(y / step) * step, 0)
         self.actor.SetScale(radius, radius, 1)

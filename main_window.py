@@ -1,9 +1,10 @@
 from pathlib import Path
 
-from PySide6.QtWidgets import QMainWindow
+from PySide6.QtWidgets import QFileDialog, QMainWindow, QMessageBox
 
-from sim.loaders import load_urdf_parts
+from config import paths
 from sim.viewport import RobotViewport
+from ui.log import Log
 from ui.ui_main_window import Ui_MainWindow
 
 
@@ -12,9 +13,12 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
+        self.log = Log(self.ui.logOutput)
 
         #初始化UI
         self.init_ui()
+        
+        #默认加载机器人模型
         self.default_load_robot()
 
 
@@ -23,23 +27,80 @@ class MainWindow(QMainWindow):
         self.load_style_sheet()
         self.viewport = RobotViewport(self.ui.widget_sim)  # 复用 Designer 的容器。
 
-        self.ui.listWidget.currentTextChanged.connect(self.switch_page)
         self.ui.listWidget.setCurrentRow(0)  # 默认选中仿真.
+        #信号和槽函数
+        self.ui.listWidget.currentTextChanged.connect(self.switch_page)
+        self.ui.pushButton_load_urdf.clicked.connect(self.load_urdf)
+
+        #点动
+        self.ui.joint1Plus.pressed.connect(self.joint1_Plus_pressed)
+        self.ui.joint1Plus.released.connect(self.joint1_Plus_released)
+
 
     def load_style_sheet(self):
         """加载 Qt 样式表。"""
-        path = Path(__file__).resolve().parent / "res/style/theme.qss"
-        with open(path, "r", encoding="utf-8") as f:
-            self.setStyleSheet(f.read())
+        self.setStyleSheet(paths.THEME_QSS.read_text(encoding="utf-8"))
 
     def default_load_robot(self):
-        path = Path(__file__).resolve().parent / "res/model/kuka_iiwa/model.urdf"
-        parts = load_urdf_parts(path)
-        self.viewport.show_parts(parts)
+        self._show_urdf(paths.DEFAULT_URDF)
 
     def switch_page(self, text):
         if text == "仿真":
             self.ui.stackedWidget.setCurrentWidget(self.ui.page_sim)
         elif text == "其他":
             self.ui.stackedWidget.setCurrentWidget(self.ui.page_other)
+
+    def load_urdf(self):
+        filename, _ = QFileDialog.getOpenFileName(
+            self, "选择 URDF 文件", str(paths.MODEL_DIR), "URDF 文件 (*.urdf *.URDF)"
+        )
+        if not filename:
+            return
+
+        path = Path(filename)
+        if path.suffix.lower() != ".urdf":
+            self.log.warning(f"不支持的文件类型：{path}")
+            QMessageBox.warning(self, "文件类型不支持", "请选择 .urdf 文件。")
+            return
+
+        self._show_urdf(path)
+
+    def _show_urdf(self, path: Path):
+        try:
+            self.viewport.show_parts(path)
+        except Exception as exc:
+            self.log.error(f"URDF 加载失败：{path} — {exc}")
+            QMessageBox.warning(self, "URDF 加载失败", f"{path}\n{exc}")
+            return
+        self.ui.lineEdit_urdf_path.setText(str(path))
+        self.log.info(f"已加载 URDF：{path}")
+
+
 #endregion =====================================UI==========================================
+
+#region =====================================点动控制==========================================
+
+    def joint1_Plus_pressed(self):
+        self.log.info("Jog1+ 按下")
+        # 在这里添加点动控制的逻辑
+
+    def joint1_Plus_released(self):
+        self.log.info("Jog1 松开")
+        # 在这里添加点动控制的逻辑
+
+    def joint1_Minus_pressed(self):
+        self.log.info("Jog1- 按下")
+        # 在这里添加点动控制的逻辑
+
+    def joint1_Minus_released(self):
+        self.log.info("Jog1- 松开")
+        # 在这里添加点动控制的逻辑
+
+
+
+#endregion =====================================点动控制==========================================
+
+
+
+
+

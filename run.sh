@@ -11,6 +11,9 @@ fi
 shopt -s globstar nullglob dotglob
 for file in ui/**/*.ui; do
     output="${file%/*}/ui_$(basename -- "$file" .ui).py"
+    if [[ -s "$output" && ! "$file" -nt "$output" ]]; then
+        continue
+    fi
     printf '编译 %s → %s\n' "$file" "$output"
     "${runner[@]}" pyside6-uic "$file" -o "$output"
 done

@@ -4,6 +4,7 @@ import pyvista as pv
 from vtkmodules.vtkRenderingCore import vtkActor, vtkPolyDataMapper, vtkRenderer
 
 from sim.floor import GridFloor
+from sim.loaders import URDF_RGBA, load_urdf
 
 
 class RobotViewport:
@@ -11,17 +12,21 @@ class RobotViewport:
 
     def __init__(self, container):
         self.plotter = QtInteractor(container)
-        self.plotter.set_background("#19283c", top="#203149")
+        self.plotter.set_background("#111d2b")
         self._base_overlay = None
-        self.floor = GridFloor(self.plotter.renderer)
+        self.floor = GridFloor(self.plotter.renderer) #加载地板网格
         self.plotter.camera_position = [(2, -2, 1.6), (0, 0, 0), (0, 0, 1)]
         self.plotter.camera.clipping_range = (0.01, 200)
         layout = QVBoxLayout(container)
         layout.addWidget(self.plotter)
 
-    def show_parts(self, parts):
+    def show_parts(self, path):
+        parts = load_urdf(path)
         for mesh in parts:
-            self.plotter.add_mesh(mesh, color="whitesmoke")
+            rgba = mesh.field_data.get(URDF_RGBA)
+            color = "whitesmoke" if rgba is None else tuple(rgba[:3])
+            opacity = 1.0 if rgba is None else float(rgba[3])
+            self.plotter.add_mesh(mesh, color=color, opacity=opacity)
         if parts:
             self._show_base_frame()
         self.plotter.view_isometric()

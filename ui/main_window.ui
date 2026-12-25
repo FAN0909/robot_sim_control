@@ -55,13 +55,13 @@
          <number>0</number>
         </property>
         <widget class="QWidget" name="page_sim">
-         <layout class="QHBoxLayout" name="simulationLayout" stretch="1,0">
-          <item>
+         <layout class="QGridLayout" name="simulationLayout" rowstretch="1,0" columnstretch="1,0">
+          <item row="0" column="0">
            <widget class="QWidget" name="widget_sim" native="true"/>
           </item>
-          <item>
+          <item row="0" column="1">
            <widget class="QFrame" name="jogPanel">
-            <layout class="QVBoxLayout" name="jogLayout" stretch="1,0">
+            <layout class="QVBoxLayout" name="jogLayout" stretch="0,0">
              <property name="spacing">
               <number>0</number>
              </property>
@@ -86,527 +86,555 @@
                 </size>
                </property>
                <property name="currentIndex">
-                <number>0</number>
+                <number>1</number>
                </property>
                <widget class="QWidget" name="jointTab">
                 <attribute name="title">
-                 <string>关节点动</string>
+                 <string>点动控制</string>
                 </attribute>
                 <layout class="QVBoxLayout" name="jointControls">
                  <item>
-                  <layout class="QGridLayout" name="jointGrid" columnstretch="2,3,1,1">
-                   <property name="verticalSpacing">
-                    <number>6</number>
-                   </property>
-                   <item row="0" column="0">
-                    <widget class="QLabel" name="jointHeader">
+                  <layout class="QHBoxLayout" name="horizontalLayout_2">
+                   <item>
+                    <widget class="QLabel" name="label">
                      <property name="text">
-                      <string>关节</string>
+                      <string>控制对象</string>
                      </property>
                     </widget>
                    </item>
-                   <item row="0" column="1">
-                    <widget class="QLabel" name="positionHeader">
-                     <property name="text">
-                      <string>当前位置</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="0" column="2" colspan="2">
-                    <widget class="QLabel" name="directionHeader">
-                     <property name="text">
-                      <string>点动方向</string>
-                     </property>
-                     <property name="alignment">
-                      <set>Qt::AlignmentFlag::AlignCenter</set>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="1" column="0">
-                    <widget class="QLabel" name="joint1Name">
-                     <property name="text">
-                      <string>J1(°)</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="1" column="1">
-                    <widget class="QLabel" name="joint1Position">
-                     <property name="text">
-                      <string>0.0</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="1" column="2">
-                    <widget class="QPushButton" name="joint1Minus">
-                     <property name="text">
-                      <string>−</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="1" column="3">
-                    <widget class="QPushButton" name="joint1Plus">
-                     <property name="text">
-                      <string>+</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="2" column="0" colspan="4">
-                    <widget class="Line" name="joint1Divider">
-                     <property name="orientation">
-                      <enum>Qt::Orientation::Horizontal</enum>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="3" column="0">
-                    <widget class="QLabel" name="joint2Name">
-                     <property name="text">
-                      <string>J2(°)</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="3" column="1">
-                    <widget class="QLabel" name="joint2Position">
-                     <property name="text">
-                      <string>0.0</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="3" column="2">
-                    <widget class="QPushButton" name="joint2Minus">
-                     <property name="text">
-                      <string>−</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="3" column="3">
-                    <widget class="QPushButton" name="joint2Plus">
-                     <property name="text">
-                      <string>+</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="4" column="0" colspan="4">
-                    <widget class="Line" name="joint2Divider">
-                     <property name="orientation">
-                      <enum>Qt::Orientation::Horizontal</enum>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="5" column="0">
-                    <widget class="QLabel" name="joint3Name">
-                     <property name="text">
-                      <string>J3(°)</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="5" column="1">
-                    <widget class="QLabel" name="joint3Position">
-                     <property name="text">
-                      <string>0.0</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="5" column="2">
-                    <widget class="QPushButton" name="joint3Minus">
-                     <property name="text">
-                      <string>−</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="5" column="3">
-                    <widget class="QPushButton" name="joint3Plus">
-                     <property name="text">
-                      <string>+</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="6" column="0" colspan="4">
-                    <widget class="Line" name="joint3Divider">
-                     <property name="orientation">
-                      <enum>Qt::Orientation::Horizontal</enum>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="7" column="0">
-                    <widget class="QLabel" name="joint4Name">
-                     <property name="text">
-                      <string>J4(°)</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="7" column="1">
-                    <widget class="QLabel" name="joint4Position">
-                     <property name="text">
-                      <string>0.0</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="7" column="2">
-                    <widget class="QPushButton" name="joint4Minus">
-                     <property name="text">
-                      <string>−</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="7" column="3">
-                    <widget class="QPushButton" name="joint4Plus">
-                     <property name="text">
-                      <string>+</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="8" column="0" colspan="4">
-                    <widget class="Line" name="joint4Divider">
-                     <property name="orientation">
-                      <enum>Qt::Orientation::Horizontal</enum>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="9" column="0">
-                    <widget class="QLabel" name="joint5Name">
-                     <property name="text">
-                      <string>J5(°)</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="9" column="1">
-                    <widget class="QLabel" name="joint5Position">
-                     <property name="text">
-                      <string>0.0</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="9" column="2">
-                    <widget class="QPushButton" name="joint5Minus">
-                     <property name="text">
-                      <string>−</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="9" column="3">
-                    <widget class="QPushButton" name="joint5Plus">
-                     <property name="text">
-                      <string>+</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="10" column="0" colspan="4">
-                    <widget class="Line" name="joint5Divider">
-                     <property name="orientation">
-                      <enum>Qt::Orientation::Horizontal</enum>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="11" column="0">
-                    <widget class="QLabel" name="joint6Name">
-                     <property name="text">
-                      <string>J6(°)</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="11" column="1">
-                    <widget class="QLabel" name="joint6Position">
-                     <property name="text">
-                      <string>0.0</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="11" column="2">
-                    <widget class="QPushButton" name="joint6Minus">
-                     <property name="text">
-                      <string>−</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="11" column="3">
-                    <widget class="QPushButton" name="joint6Plus">
-                     <property name="text">
-                      <string>+</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="12" column="0" colspan="4">
-                    <widget class="Line" name="joint6Divider">
-                     <property name="orientation">
-                      <enum>Qt::Orientation::Horizontal</enum>
-                     </property>
-                    </widget>
+                   <item>
+                    <widget class="QComboBox" name="comboBox_control_id"/>
                    </item>
                   </layout>
                  </item>
                  <item>
-                  <spacer name="verticalSpacer_2">
-                   <property name="orientation">
-                    <enum>Qt::Orientation::Vertical</enum>
+                  <widget class="QTabWidget" name="tabWidget">
+                   <property name="currentIndex">
+                    <number>0</number>
                    </property>
-                   <property name="sizeHint" stdset="0">
-                    <size>
-                     <width>20</width>
-                     <height>40</height>
-                    </size>
-                   </property>
-                  </spacer>
-                 </item>
-                </layout>
-               </widget>
-               <widget class="QWidget" name="cartesianTab">
-                <attribute name="title">
-                 <string>笛卡尔点动</string>
-                </attribute>
-                <layout class="QVBoxLayout" name="cartesianControls">
-                 <item>
-                  <layout class="QGridLayout" name="cartesianGrid" columnstretch="2,3,1,1">
-                   <property name="verticalSpacing">
-                    <number>6</number>
-                   </property>
-                   <item row="0" column="0">
-                    <widget class="QLabel" name="cartesianHeader">
-                     <property name="text">
-                      <string>轴</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="0" column="1">
-                    <widget class="QLabel" name="cartesianPositionHeader">
-                     <property name="text">
-                      <string>当前位置</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="0" column="2" colspan="2">
-                    <widget class="QLabel" name="cartesianDirectionHeader">
-                     <property name="text">
-                      <string>点动方向</string>
-                     </property>
-                     <property name="alignment">
-                      <set>Qt::AlignmentFlag::AlignCenter</set>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="1" column="0">
-                    <widget class="QLabel" name="cartesianXName">
-                     <property name="text">
-                      <string>X(mm)</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="1" column="1">
-                    <widget class="QLabel" name="cartesianXPosition">
-                     <property name="text">
-                      <string>0.0</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="1" column="2">
-                    <widget class="QPushButton" name="cartesianXMinus">
-                     <property name="text">
-                      <string>−</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="1" column="3">
-                    <widget class="QPushButton" name="cartesianXPlus">
-                     <property name="text">
-                      <string>+</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="2" column="0" colspan="4">
-                    <widget class="Line" name="cartesianXDivider">
-                     <property name="orientation">
-                      <enum>Qt::Orientation::Horizontal</enum>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="3" column="0">
-                    <widget class="QLabel" name="cartesianYName">
-                     <property name="text">
-                      <string>Y(mm)</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="3" column="1">
-                    <widget class="QLabel" name="cartesianYPosition">
-                     <property name="text">
-                      <string>0.0</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="3" column="2">
-                    <widget class="QPushButton" name="cartesianYMinus">
-                     <property name="text">
-                      <string>−</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="3" column="3">
-                    <widget class="QPushButton" name="cartesianYPlus">
-                     <property name="text">
-                      <string>+</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="4" column="0" colspan="4">
-                    <widget class="Line" name="cartesianYDivider">
-                     <property name="orientation">
-                      <enum>Qt::Orientation::Horizontal</enum>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="5" column="0">
-                    <widget class="QLabel" name="cartesianZName">
-                     <property name="text">
-                      <string>Z(mm)</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="5" column="1">
-                    <widget class="QLabel" name="cartesianZPosition">
-                     <property name="text">
-                      <string>0.0</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="5" column="2">
-                    <widget class="QPushButton" name="cartesianZMinus">
-                     <property name="text">
-                      <string>−</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="5" column="3">
-                    <widget class="QPushButton" name="cartesianZPlus">
-                     <property name="text">
-                      <string>+</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="6" column="0" colspan="4">
-                    <widget class="Line" name="cartesianZDivider">
-                     <property name="orientation">
-                      <enum>Qt::Orientation::Horizontal</enum>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="7" column="0">
-                    <widget class="QLabel" name="cartesianRXName">
-                     <property name="text">
-                      <string>RX(°)</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="7" column="1">
-                    <widget class="QLabel" name="cartesianRXPosition">
-                     <property name="text">
-                      <string>0.0</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="7" column="2">
-                    <widget class="QPushButton" name="cartesianRXMinus">
-                     <property name="text">
-                      <string>−</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="7" column="3">
-                    <widget class="QPushButton" name="cartesianRXPlus">
-                     <property name="text">
-                      <string>+</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="8" column="0" colspan="4">
-                    <widget class="Line" name="cartesianRXDivider">
-                     <property name="orientation">
-                      <enum>Qt::Orientation::Horizontal</enum>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="9" column="0">
-                    <widget class="QLabel" name="cartesianRYName">
-                     <property name="text">
-                      <string>RY(°)</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="9" column="1">
-                    <widget class="QLabel" name="cartesianRYPosition">
-                     <property name="text">
-                      <string>0.0</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="9" column="2">
-                    <widget class="QPushButton" name="cartesianRYMinus">
-                     <property name="text">
-                      <string>−</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="9" column="3">
-                    <widget class="QPushButton" name="cartesianRYPlus">
-                     <property name="text">
-                      <string>+</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="10" column="0" colspan="4">
-                    <widget class="Line" name="cartesianRYDivider">
-                     <property name="orientation">
-                      <enum>Qt::Orientation::Horizontal</enum>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="11" column="0">
-                    <widget class="QLabel" name="cartesianRZName">
-                     <property name="text">
-                      <string>RZ(°)</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="11" column="1">
-                    <widget class="QLabel" name="cartesianRZPosition">
-                     <property name="text">
-                      <string>0.0</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="11" column="2">
-                    <widget class="QPushButton" name="cartesianRZMinus">
-                     <property name="text">
-                      <string>−</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="11" column="3">
-                    <widget class="QPushButton" name="cartesianRZPlus">
-                     <property name="text">
-                      <string>+</string>
-                     </property>
-                    </widget>
-                   </item>
-                   <item row="12" column="0" colspan="4">
-                    <widget class="Line" name="cartesianRZDivider">
-                     <property name="orientation">
-                      <enum>Qt::Orientation::Horizontal</enum>
-                     </property>
-                    </widget>
-                   </item>
-                  </layout>
-                 </item>
-                 <item>
-                  <spacer name="verticalSpacer">
-                   <property name="orientation">
-                    <enum>Qt::Orientation::Vertical</enum>
-                   </property>
-                   <property name="sizeHint" stdset="0">
-                    <size>
-                     <width>20</width>
-                     <height>40</height>
-                    </size>
-                   </property>
-                  </spacer>
+                   <widget class="QWidget" name="tab_2">
+                    <attribute name="title">
+                     <string>关节点动</string>
+                    </attribute>
+                    <layout class="QGridLayout" name="gridLayout_3">
+                     <item row="0" column="0">
+                      <layout class="QGridLayout" name="jointGrid" columnstretch="1,1,2,2">
+                       <property name="verticalSpacing">
+                        <number>6</number>
+                       </property>
+                       <item row="0" column="0">
+                        <widget class="QLabel" name="jointHeader">
+                         <property name="text">
+                          <string>关节</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="0" column="1">
+                        <widget class="QLabel" name="positionHeader">
+                         <property name="text">
+                          <string>位置</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="0" column="2" colspan="2">
+                        <widget class="QLabel" name="directionHeader">
+                         <property name="text">
+                          <string>点动方向</string>
+                         </property>
+                         <property name="alignment">
+                          <set>Qt::AlignmentFlag::AlignCenter</set>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="1" column="0">
+                        <widget class="QLabel" name="joint1Name">
+                         <property name="text">
+                          <string>J1(°)</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="1" column="1">
+                        <widget class="QLabel" name="joint1Position">
+                         <property name="text">
+                          <string>0.0</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="1" column="2">
+                        <widget class="QPushButton" name="joint1Minus">
+                         <property name="text">
+                          <string>−</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="1" column="3">
+                        <widget class="QPushButton" name="joint1Plus">
+                         <property name="text">
+                          <string>+</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="2" column="0" colspan="4">
+                        <widget class="Line" name="joint1Divider">
+                         <property name="orientation">
+                          <enum>Qt::Orientation::Horizontal</enum>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="3" column="0">
+                        <widget class="QLabel" name="joint2Name">
+                         <property name="text">
+                          <string>J2(°)</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="3" column="1">
+                        <widget class="QLabel" name="joint2Position">
+                         <property name="text">
+                          <string>0.0</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="3" column="2">
+                        <widget class="QPushButton" name="joint2Minus">
+                         <property name="text">
+                          <string>−</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="3" column="3">
+                        <widget class="QPushButton" name="joint2Plus">
+                         <property name="text">
+                          <string>+</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="4" column="0" colspan="4">
+                        <widget class="Line" name="joint2Divider">
+                         <property name="orientation">
+                          <enum>Qt::Orientation::Horizontal</enum>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="5" column="0">
+                        <widget class="QLabel" name="joint3Name">
+                         <property name="text">
+                          <string>J3(°)</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="5" column="1">
+                        <widget class="QLabel" name="joint3Position">
+                         <property name="text">
+                          <string>0.0</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="5" column="2">
+                        <widget class="QPushButton" name="joint3Minus">
+                         <property name="text">
+                          <string>−</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="5" column="3">
+                        <widget class="QPushButton" name="joint3Plus">
+                         <property name="text">
+                          <string>+</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="6" column="0" colspan="4">
+                        <widget class="Line" name="joint3Divider">
+                         <property name="orientation">
+                          <enum>Qt::Orientation::Horizontal</enum>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="7" column="0">
+                        <widget class="QLabel" name="joint4Name">
+                         <property name="text">
+                          <string>J4(°)</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="7" column="1">
+                        <widget class="QLabel" name="joint4Position">
+                         <property name="text">
+                          <string>0.0</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="7" column="2">
+                        <widget class="QPushButton" name="joint4Minus">
+                         <property name="text">
+                          <string>−</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="7" column="3">
+                        <widget class="QPushButton" name="joint4Plus">
+                         <property name="text">
+                          <string>+</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="8" column="0" colspan="4">
+                        <widget class="Line" name="joint4Divider">
+                         <property name="orientation">
+                          <enum>Qt::Orientation::Horizontal</enum>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="9" column="0">
+                        <widget class="QLabel" name="joint5Name">
+                         <property name="text">
+                          <string>J5(°)</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="9" column="1">
+                        <widget class="QLabel" name="joint5Position">
+                         <property name="text">
+                          <string>0.0</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="9" column="2">
+                        <widget class="QPushButton" name="joint5Minus">
+                         <property name="text">
+                          <string>−</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="9" column="3">
+                        <widget class="QPushButton" name="joint5Plus">
+                         <property name="text">
+                          <string>+</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="10" column="0" colspan="4">
+                        <widget class="Line" name="joint5Divider">
+                         <property name="orientation">
+                          <enum>Qt::Orientation::Horizontal</enum>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="11" column="0">
+                        <widget class="QLabel" name="joint6Name">
+                         <property name="text">
+                          <string>J6(°)</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="11" column="1">
+                        <widget class="QLabel" name="joint6Position">
+                         <property name="text">
+                          <string>0.0</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="11" column="2">
+                        <widget class="QPushButton" name="joint6Minus">
+                         <property name="text">
+                          <string>−</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="11" column="3">
+                        <widget class="QPushButton" name="joint6Plus">
+                         <property name="text">
+                          <string>+</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="12" column="0" colspan="4">
+                        <widget class="Line" name="joint6Divider">
+                         <property name="orientation">
+                          <enum>Qt::Orientation::Horizontal</enum>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                     <item row="1" column="0">
+                      <spacer name="verticalSpacer">
+                       <property name="orientation">
+                        <enum>Qt::Orientation::Vertical</enum>
+                       </property>
+                       <property name="sizeHint" stdset="0">
+                        <size>
+                         <width>20</width>
+                         <height>40</height>
+                        </size>
+                       </property>
+                      </spacer>
+                     </item>
+                    </layout>
+                   </widget>
+                   <widget class="QWidget" name="tab_3">
+                    <attribute name="title">
+                     <string>笛卡尔点动</string>
+                    </attribute>
+                    <layout class="QGridLayout" name="gridLayout_2">
+                     <item row="0" column="0">
+                      <layout class="QGridLayout" name="cartesianGrid" columnstretch="1,1,2,2">
+                       <property name="verticalSpacing">
+                        <number>6</number>
+                       </property>
+                       <item row="0" column="0">
+                        <widget class="QLabel" name="cartesianHeader">
+                         <property name="text">
+                          <string>轴</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="0" column="1">
+                        <widget class="QLabel" name="cartesianPositionHeader">
+                         <property name="text">
+                          <string>位置</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="0" column="2" colspan="2">
+                        <widget class="QLabel" name="cartesianDirectionHeader">
+                         <property name="text">
+                          <string>点动方向</string>
+                         </property>
+                         <property name="alignment">
+                          <set>Qt::AlignmentFlag::AlignCenter</set>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="1" column="0">
+                        <widget class="QLabel" name="cartesianXName">
+                         <property name="text">
+                          <string>X(mm)</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="1" column="1">
+                        <widget class="QLabel" name="cartesianXPosition">
+                         <property name="text">
+                          <string>0.0</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="1" column="2">
+                        <widget class="QPushButton" name="cartesianXMinus">
+                         <property name="text">
+                          <string>−</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="1" column="3">
+                        <widget class="QPushButton" name="cartesianXPlus">
+                         <property name="text">
+                          <string>+</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="2" column="0" colspan="4">
+                        <widget class="Line" name="cartesianXDivider">
+                         <property name="orientation">
+                          <enum>Qt::Orientation::Horizontal</enum>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="3" column="0">
+                        <widget class="QLabel" name="cartesianYName">
+                         <property name="text">
+                          <string>Y(mm)</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="3" column="1">
+                        <widget class="QLabel" name="cartesianYPosition">
+                         <property name="text">
+                          <string>0.0</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="3" column="2">
+                        <widget class="QPushButton" name="cartesianYMinus">
+                         <property name="text">
+                          <string>−</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="3" column="3">
+                        <widget class="QPushButton" name="cartesianYPlus">
+                         <property name="text">
+                          <string>+</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="4" column="0" colspan="4">
+                        <widget class="Line" name="cartesianYDivider">
+                         <property name="orientation">
+                          <enum>Qt::Orientation::Horizontal</enum>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="5" column="0">
+                        <widget class="QLabel" name="cartesianZName">
+                         <property name="text">
+                          <string>Z(mm)</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="5" column="1">
+                        <widget class="QLabel" name="cartesianZPosition">
+                         <property name="text">
+                          <string>0.0</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="5" column="2">
+                        <widget class="QPushButton" name="cartesianZMinus">
+                         <property name="text">
+                          <string>−</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="5" column="3">
+                        <widget class="QPushButton" name="cartesianZPlus">
+                         <property name="text">
+                          <string>+</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="6" column="0" colspan="4">
+                        <widget class="Line" name="cartesianZDivider">
+                         <property name="orientation">
+                          <enum>Qt::Orientation::Horizontal</enum>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="7" column="0">
+                        <widget class="QLabel" name="cartesianRXName">
+                         <property name="text">
+                          <string>RX(°)</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="7" column="1">
+                        <widget class="QLabel" name="cartesianRXPosition">
+                         <property name="text">
+                          <string>0.0</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="7" column="2">
+                        <widget class="QPushButton" name="cartesianRXMinus">
+                         <property name="text">
+                          <string>−</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="7" column="3">
+                        <widget class="QPushButton" name="cartesianRXPlus">
+                         <property name="text">
+                          <string>+</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="8" column="0" colspan="4">
+                        <widget class="Line" name="cartesianRXDivider">
+                         <property name="orientation">
+                          <enum>Qt::Orientation::Horizontal</enum>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="9" column="0">
+                        <widget class="QLabel" name="cartesianRYName">
+                         <property name="text">
+                          <string>RY(°)</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="9" column="1">
+                        <widget class="QLabel" name="cartesianRYPosition">
+                         <property name="text">
+                          <string>0.0</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="9" column="2">
+                        <widget class="QPushButton" name="cartesianRYMinus">
+                         <property name="text">
+                          <string>−</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="9" column="3">
+                        <widget class="QPushButton" name="cartesianRYPlus">
+                         <property name="text">
+                          <string>+</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="10" column="0" colspan="4">
+                        <widget class="Line" name="cartesianRYDivider">
+                         <property name="orientation">
+                          <enum>Qt::Orientation::Horizontal</enum>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="11" column="0">
+                        <widget class="QLabel" name="cartesianRZName">
+                         <property name="text">
+                          <string>RZ(°)</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="11" column="1">
+                        <widget class="QLabel" name="cartesianRZPosition">
+                         <property name="text">
+                          <string>0.0</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="11" column="2">
+                        <widget class="QPushButton" name="cartesianRZMinus">
+                         <property name="text">
+                          <string>−</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="11" column="3">
+                        <widget class="QPushButton" name="cartesianRZPlus">
+                         <property name="text">
+                          <string>+</string>
+                         </property>
+                        </widget>
+                       </item>
+                       <item row="12" column="0" colspan="4">
+                        <widget class="Line" name="cartesianRZDivider">
+                         <property name="orientation">
+                          <enum>Qt::Orientation::Horizontal</enum>
+                         </property>
+                        </widget>
+                       </item>
+                      </layout>
+                     </item>
+                     <item row="1" column="0">
+                      <spacer name="verticalSpacer_2">
+                       <property name="orientation">
+                        <enum>Qt::Orientation::Vertical</enum>
+                       </property>
+                       <property name="sizeHint" stdset="0">
+                        <size>
+                         <width>20</width>
+                         <height>40</height>
+                        </size>
+                       </property>
+                      </spacer>
+                     </item>
+                    </layout>
+                   </widget>
+                  </widget>
                  </item>
                 </layout>
                </widget>
@@ -614,6 +642,29 @@
                 <attribute name="title">
                  <string>模型</string>
                 </attribute>
+                <widget class="QPushButton" name="pushButton_load_urdf">
+                 <property name="geometry">
+                  <rect>
+                   <x>20</x>
+                   <y>40</y>
+                   <width>95</width>
+                   <height>25</height>
+                  </rect>
+                 </property>
+                 <property name="text">
+                  <string>加载urdf</string>
+                 </property>
+                </widget>
+                <widget class="QLineEdit" name="lineEdit_urdf_path">
+                 <property name="geometry">
+                  <rect>
+                   <x>150</x>
+                   <y>40</y>
+                   <width>113</width>
+                   <height>25</height>
+                  </rect>
+                 </property>
+                </widget>
                </widget>
               </widget>
              </item>
@@ -686,6 +737,22 @@
             </layout>
            </widget>
           </item>
+          <item row="1" column="0" colspan="2">
+           <widget class="QPlainTextEdit" name="logOutput">
+            <property name="maximumSize">
+             <size>
+              <width>16777215</width>
+              <height>110</height>
+             </size>
+            </property>
+            <property name="readOnly">
+             <bool>true</bool>
+            </property>
+            <property name="placeholderText">
+             <string>运行日志</string>
+            </property>
+           </widget>
+          </item>
          </layout>
         </widget>
         <widget class="QWidget" name="page_other">
@@ -709,8 +776,6 @@
     </item>
    </layout>
   </widget>
-  <widget class="QMenuBar" name="menubar"/>
-  <widget class="QStatusBar" name="statusbar"/>
  </widget>
  <resources/>
  <connections/>
