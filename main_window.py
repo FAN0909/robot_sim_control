@@ -2,7 +2,7 @@ from pathlib import Path
 
 from PySide6.QtWidgets import QMainWindow
 
-from sim.loaders import load_panda_parts
+from sim.loaders import load_urdf_parts
 from sim.viewport import RobotViewport
 from ui.ui_main_window import Ui_MainWindow
 
@@ -33,8 +33,8 @@ class MainWindow(QMainWindow):
             self.setStyleSheet(f.read())
 
     def default_load_robot(self):
-        path = Path(__file__).resolve().parent / "res/model/franka_panda/panda.urdf"
-        parts = load_panda_parts(path)
+        path = Path(__file__).resolve().parent / "res/model/kuka_iiwa/model.urdf"
+        parts = load_urdf_parts(path)
         self.viewport.show_parts(parts)
 
     def switch_page(self, text):
