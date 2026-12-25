@@ -35,6 +35,8 @@ class MainWindow(QMainWindow):
         #点动
         self.ui.joint1Plus.pressed.connect(self.joint1_Plus_pressed)
         self.ui.joint1Plus.released.connect(self.joint1_Plus_released)
+        self.ui.joint1Minus.pressed.connect(self.joint1_Minus_pressed)
+        self.ui.joint1Minus.released.connect(self.joint1_Minus_released)
 
 
     def load_style_sheet(self):
@@ -85,7 +87,7 @@ class MainWindow(QMainWindow):
         # 在这里添加点动控制的逻辑
 
     def joint1_Plus_released(self):
-        self.log.info("Jog1 松开")
+        self.log.info("Jog1+ 松开")
         # 在这里添加点动控制的逻辑
 
     def joint1_Minus_pressed(self):
